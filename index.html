@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#20252c">
+    <title>Grand Web Auto — Harbor District</title>
+  </head>
+  <body>
+    <canvas id="game" aria-label="Grand Web Auto 3D game"></canvas>
+    <div class="shade" aria-hidden="true"></div>
+    <main id="hud" hidden>
+      <header class="top">
+        <div class="identity">
+          <div class="logotype">Grand Web<span>Auto<i>.</i></span></div>
+          <div class="identity-line"></div>
+          <span class="mode">Free roam</span>
+        </div>
+        <div class="district">
+          <span class="compass"><i></i><b id="heading">N</b><i></i></span>
+          <span id="district">Harbor District</span>
+        </div>
+        <div class="top-right">
+          <button id="performance-button" class="fps" type="button" aria-label="Toggle performance stats" aria-pressed="false"><span></span><b id="fps">—</b> FPS</button>
+          <button id="pause-button" class="pause" type="button" aria-label="Pause game" title="Pause (Esc)"><span></span><span></span></button>
+        </div>
+      </header>
+
+      <aside class="mission glass" aria-label="Current objective">
+        <span class="mission-icon" aria-hidden="true">◇</span>
+        <div><b id="mission-title">Find your ride</b><small id="mission-detail">The Falcon XR is parked by the curb.</small></div>
+      </aside>
+
+      <aside id="performance" class="perf-panel glass" hidden aria-label="Performance stats">
+        <b>Performance</b>
+        <div id="metrics"></div>
+      </aside>
+
+      <div class="bottom">
+        <section class="map-card glass" aria-label="Minimap">
+          <div class="map-header"><span>Street map</span><b>N <span>↑</span></b></div>
+          <canvas id="map" width="400" height="288" aria-label="Nearby streets, player and vehicles"></canvas>
+          <div class="map-caption"><span><i class="map-player"></i> You</span><span><i class="map-car"></i> Falcon XR</span></div>
+        </section>
+        <div id="interaction-wrap"><button id="interaction" class="interact glass" type="button" hidden><kbd>E</kbd> <span></span></button></div>
+        <div class="drive-hud glass">
+          <div class="speed-line">
+            <div><small id="vehicle-label">On foot</small><strong id="speed">000</strong><span class="unit">km/h</span></div>
+            <b id="gear">—</b>
+          </div>
+          <div class="speed-track"><div id="speed-fill"></div></div>
+          <div class="hud-footer"><span id="camera-name">Third person</span><button type="button" id="controls-button" title="Controls (Esc)"><kbd>Esc</kbd> Controls</button></div>
+        </div>
+      </div>
+      <div class="touch" aria-label="Touch controls">
+        <div class="touch-directions">
+          <button type="button" data-input="KeyW" aria-label="Forward">↑</button>
+          <button type="button" data-input="KeyA" aria-label="Left">←</button>
+          <button type="button" data-input="KeyS" aria-label="Back">↓</button>
+          <button type="button" data-input="KeyD" aria-label="Right">→</button>
+        </div>
+        <div class="touch-actions">
+          <button type="button" data-input="ShiftLeft" id="touch-run">Run</button>
+          <button type="button" data-input="Space" id="touch-jump">Jump</button>
+          <button type="button" data-input="KeyC" id="touch-camera" hidden>Camera</button>
+        </div>
+      </div>
+    </main>
+    <div id="loading" class="loading" role="status">
+      <div class="logotype">Grand Web<span>Auto<i>.</i></span></div>
+      <p id="loading-message">Loading Harbor District…</p>
+      <div class="loading-bar"></div>
+    </div>
+    <section id="menu" class="menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+      <div class="menu-card glass">
+        <span class="mode">Harbor District</span>
+        <h1 id="menu-title">Paused</h1>
+        <div class="bindings">
+          <div><h2>On foot</h2><p><span>Move</span><kbd>W A S D</kbd></p><p><span>Run</span><kbd>Shift</kbd></p><p><span>Jump</span><kbd>Space</kbd></p></div>
+          <div><h2>Driving</h2><p><span>Throttle / brake / steer</span><kbd>W A S D</kbd></p><p><span>Handbrake</span><kbd>Space</kbd></p><p><span>Change camera</span><kbd>C</kbd></p><p><span>Toggle lights</span><kbd>L</kbd></p></div>
+        </div>
+        <div class="shared-bindings">
+          <p><kbd>E</kbd> Enter / exit</p><p><kbd>R</kbd> Recover car</p><p><kbd>Drag</kbd> Look around</p><p><kbd>F3</kbd> Performance</p>
+        </div>
+        <button id="resume" class="resume" type="button">Resume game</button>
+      </div>
+    </section>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
